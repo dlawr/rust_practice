@@ -1,7 +1,8 @@
 use std::fmt;
 
-#[derive(Debug, PartialEq, Clone)]
+#[derive(Debug, PartialEq, Clone, Default)]
 pub(crate) enum Status {
+    #[default]
     Pending,
     InProgress,
     Complete,

@@ -3,6 +3,7 @@ use std::ops::{Deref, DerefMut, Index, IndexMut};
 
 use crate::task_processor::task::Summary;
 
+#[derive(Default)]
 pub(crate) struct TaskList<T> {
     items: Vec<T>,
 }

@@ -2,7 +2,7 @@ use crate::task_processor::parsing::{ParseTaskError, parse_task};
 use crate::task_processor::status::Status;
 use std::str::FromStr;
 
-#[derive(Debug, PartialEq, Clone)]
+#[derive(Debug, PartialEq, Clone, Default)]
 pub(crate) struct Task {
     pub(crate) id: u32,
     pub(crate) description: String,
