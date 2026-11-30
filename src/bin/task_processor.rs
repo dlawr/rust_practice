@@ -121,7 +121,7 @@ fn main() {
     println!("{:?}", parse_and_find_task(&valid_tasks, 2));
     println!("{}", "1:Buy groceries".parse::<Task>().unwrap());
     let default_tasks: TaskList<Task> = TaskList::default();
-    println!("{}", default_tasks.len());
+    println!("{} {}", default_tasks.len(), default_tasks);
 }
 
 #[cfg(test)]

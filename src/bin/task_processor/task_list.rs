@@ -1,4 +1,4 @@
-use std::fmt::Debug;
+use std::fmt::{self, Debug};
 use std::ops::{Deref, DerefMut, Index, IndexMut};
 
 use crate::task_processor::task::Summary;
@@ -151,6 +151,26 @@ impl<T> Deref for TaskList<T> {
 impl<T> DerefMut for TaskList<T> {
     fn deref_mut(&mut self) -> &mut Self::Target {
         &mut self.items
+    }
+}
+
+impl<T: fmt::Display> fmt::Display for TaskList<T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        // write!(
+        //     f,
+        //     "{}",
+        //     self.iter()
+        //         .map(|task| format!("{}", task))
+        //         .collect::<Vec<String>>()
+        //         .join("\n")
+        // )
+        for (i, task) in self.iter().enumerate() {
+            if i > 0 {
+                writeln!(f)?;
+            }
+            write!(f, "{}", task)?;
+        }
+        Ok(())
     }
 }
 
