@@ -6,7 +6,7 @@ fn word_counts(words: &[String]) -> HashMap<String, usize> {
         count
             .entry(word.clone())
             .and_modify(|sum| *sum += 1)
-            .or_insert(1 as usize);
+            .or_insert(1);
     }
     count
 }
