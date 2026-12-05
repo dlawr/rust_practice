@@ -23,12 +23,12 @@ fn word_counts(words: &[String]) -> HashMap<String, usize> {
 // }
 
 fn group_words<'a>(words: &'a [String]) -> HashMap<char, Vec<&'a str>> {
-    let mut groups = HashMap::new();
+    let mut groups: HashMap<char, Vec<&'a str>> = HashMap::new();
     for word in words.iter() {
         if let Some(letter) = word.chars().next() {
             groups
                 .entry(letter)
-                .and_modify(|list: &mut Vec<&'a str>| list.push(word.as_str()))
+                .and_modify(|list| list.push(word.as_str()))
                 .or_insert_with(|| vec![word.as_str()]);
         }
     }
