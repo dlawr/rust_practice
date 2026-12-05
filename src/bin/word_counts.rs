@@ -36,17 +36,13 @@ fn group_words<'a>(words: &'a [String]) -> HashMap<char, Vec<&'a str>> {
 }
 
 fn longest_word<'a>(words: &'a [String]) -> Option<&'a str> {
-    if words.len() == 0 {
-        return None;
-    } else {
-        let mut longest: &'a str = "";
-        for word in words.iter() {
-            if word.len() > longest.len() {
-                longest = word.as_str();
-            }
+    let mut longest: &'a str = words.first()?.as_str();
+    for word in words[1..].iter() {
+        if word.len() > longest.len() {
+            longest = word.as_str();
         }
-        Some(longest)
     }
+    Some(longest)
 }
 
 fn main() {
