@@ -45,6 +45,19 @@ fn longest_word<'a>(words: &'a [String]) -> Option<&'a str> {
     Some(longest)
 }
 
+fn partition_words<'a>(words: &'a [String], min_len: usize) -> (Vec<&'a str>, Vec<&'a str>) {
+    let mut over = Vec::new();
+    let mut under = Vec::new();
+    for word in words.iter() {
+        if word.len() >= min_len {
+            over.push(word.as_str());
+        } else {
+            under.push(word.as_str());
+        }
+    }
+    (over, under)
+}
+
 fn main() {
     let words = vec![
         String::from("apple"),
@@ -60,4 +73,5 @@ fn main() {
     println!("{:?}", word_counts(&words));
     println!("{:?}", group_words(&words));
     println!("{:?}", longest_word(&words));
+    println!("{:?}", partition_words(&words, 6));
 }
