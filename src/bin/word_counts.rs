@@ -35,6 +35,20 @@ fn group_words<'a>(words: &'a [String]) -> HashMap<char, Vec<&'a str>> {
     groups
 }
 
+fn longest_word<'a>(words: &'a [String]) -> Option<&'a str> {
+    if words.len() == 0 {
+        return None;
+    } else {
+        let mut longest: &'a str = "";
+        for word in words.iter() {
+            if word.len() > longest.len() {
+                longest = word.as_str();
+            }
+        }
+        Some(longest)
+    }
+}
+
 fn main() {
     let words = vec![
         String::from("apple"),
@@ -49,4 +63,5 @@ fn main() {
     ];
     println!("{:?}", word_counts(&words));
     println!("{:?}", group_words(&words));
+    println!("{:?}", longest_word(&words));
 }
