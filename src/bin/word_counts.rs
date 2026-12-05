@@ -58,8 +58,16 @@ fn partition_words<'a>(words: &'a [String], min_len: usize) -> (Vec<&'a str>, Ve
     (over, under)
 }
 
+fn uppercase_long_words(words: &mut [String], min_len: usize) {
+    for word in words.iter_mut() {
+        if word.len() >= min_len {
+            *word = word.to_uppercase();
+        }
+    }
+}
+
 fn main() {
-    let words = vec![
+    let mut words = vec![
         String::from("apple"),
         String::from("banana"),
         String::from("apple"),
@@ -74,4 +82,6 @@ fn main() {
     println!("{:?}", group_words(&words));
     println!("{:?}", longest_word(&words));
     println!("{:?}", partition_words(&words, 6));
+    uppercase_long_words(&mut words, 6);
+    println!("{:?}", words);
 }
