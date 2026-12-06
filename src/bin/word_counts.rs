@@ -1,4 +1,5 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
+use std::mem::drop;
 
 fn word_counts(words: &[String]) -> HashMap<String, usize> {
     let mut count = HashMap::new();
@@ -78,6 +79,52 @@ fn uppercase_long_words(words: &mut [String], min_len: usize) {
         }
     }
 }
+//
+// fn unique_words(words: Vec<String>) -> Vec<String> {
+//     let mut unique = HashMap::new();
+//     let mut order = 0;
+//     for word in words.into_iter() {
+//         unique.entry(word).or_insert_with(|| {
+//             order += 1;
+//             order
+//         });
+//     }
+//     unique.into_keys().collect()
+// }
+
+// fn unique_words(words: Vec<String>) -> Vec<String> {
+//     let mut seen = HashSet::new();
+//     let mut unique = Vec::new();
+//
+//     for word in words {
+//         if seen.insert(word.clone()) {
+//             unique.push(word);
+//         }
+//     }
+//
+//     unique
+// }
+
+fn unique_words(words: Vec<String>) -> Vec<String> {
+    let mut seen = HashSet::new();
+    let mut unique_idx = HashSet::new();
+    let mut unique = Vec::new();
+
+    for (idx, word) in words.iter().enumerate() {
+        if seen.insert(word.as_str()) {
+            unique_idx.insert(idx);
+        }
+    }
+    drop(seen);
+
+    for (idx, word) in words.into_iter().enumerate() {
+        if unique_idx.contains(&idx) {
+            unique.push(word);
+        }
+    }
+
+    unique
+}
 
 fn main() {
     let mut words = vec![
@@ -98,4 +145,16 @@ fn main() {
     uppercase_long_words(&mut words, 6);
     println!("{:?}", words);
     println!("{:?}", partition_owned_words(words, 6));
+    let words = vec![
+        String::from("apple"),
+        String::from("banana"),
+        String::from("apple"),
+        String::from("apple"),
+        String::from("banana"),
+        String::from("avocado"),
+        String::from("blueberry"),
+        String::from("cherry"),
+        String::from(""),
+    ];
+    println!("{:?}", unique_words(words));
 }
