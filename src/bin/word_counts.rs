@@ -58,6 +58,19 @@ fn partition_words<'a>(words: &'a [String], min_len: usize) -> (Vec<&'a str>, Ve
     (over, under)
 }
 
+fn partition_owned_words(words: Vec<String>, min_len: usize) -> (Vec<String>, Vec<String>) {
+    let mut over = Vec::new();
+    let mut under = Vec::new();
+    for word in words.into_iter() {
+        if word.len() >= min_len {
+            over.push(word);
+        } else {
+            under.push(word);
+        }
+    }
+    (over, under)
+}
+
 fn uppercase_long_words(words: &mut [String], min_len: usize) {
     for word in words.iter_mut() {
         if word.len() >= min_len {
@@ -84,4 +97,5 @@ fn main() {
     println!("{:?}", partition_words(&words, 6));
     uppercase_long_words(&mut words, 6);
     println!("{:?}", words);
+    println!("{:?}", partition_owned_words(words, 6));
 }
