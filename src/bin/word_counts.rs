@@ -126,6 +126,12 @@ fn unique_words(words: Vec<String>) -> Vec<String> {
     unique
 }
 
+fn merge_word_counts(words: Vec<String>, counts: &mut HashMap<String, usize>) {
+    for word in words.into_iter() {
+        counts.entry(word).and_modify(|sum| *sum += 1).or_insert(1);
+    }
+}
+
 fn main() {
     let mut words = vec![
         String::from("apple"),
@@ -157,4 +163,17 @@ fn main() {
         String::from(""),
     ];
     println!("{:?}", unique_words(words));
+    let mut counts = HashMap::from([
+        (String::from("apple"), 5usize),
+        (String::from("banana"), 3usize),
+        (String::from("orange"), 1usize),
+    ]);
+    let to_add = Vec::from([
+        String::from("apple"),
+        String::from("orange"),
+        String::from("apple"),
+        String::from("banana"),
+    ]);
+    merge_word_counts(to_add, &mut counts);
+    println!("{:?}", counts);
 }
