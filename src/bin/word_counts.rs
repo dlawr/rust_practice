@@ -132,6 +132,17 @@ fn merge_word_counts(words: Vec<String>, counts: &mut HashMap<String, usize>) {
     }
 }
 
+fn remove_words(words: Vec<String>, counts: &mut HashMap<String, usize>) {
+    for word in words.into_iter() {
+        if let Some(count) = counts.get_mut(&word) {
+            if *count > 1 {
+                *count -= 1;
+                continue;
+            }
+        }
+    }
+}
+
 fn main() {
     let mut words = vec![
         String::from("apple"),
@@ -175,5 +186,14 @@ fn main() {
         String::from("banana"),
     ]);
     merge_word_counts(to_add, &mut counts);
+    println!("{:?}", counts);
+    let to_remove = Vec::from([
+        String::from("apple"),
+        String::from("orange"),
+        String::from("orange"),
+        String::from("apple"),
+        String::from("banana"),
+    ]);
+    remove_words(to_remove, &mut counts);
     println!("{:?}", counts);
 }
