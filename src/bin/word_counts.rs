@@ -168,6 +168,22 @@ fn merge_maps(
     combined
 }
 
+fn partition_word_counts(
+    counts: HashMap<String, usize>,
+    threshold: usize,
+) -> (HashMap<String, usize>, HashMap<String, usize>) {
+    let mut above = HashMap::new();
+    let mut below = HashMap::new();
+    for (k, v) in counts {
+        if v >= threshold {
+            above.insert(k, v);
+        } else {
+            below.insert(k, v);
+        }
+    }
+    (above, below)
+}
+
 fn main() {
     let mut words = vec![
         String::from("apple"),
@@ -228,5 +244,8 @@ fn main() {
     ]);
     move_word(&mut from, &mut counts, String::from("apple"));
     println!("{:?}", counts);
-    println!("{:?}", merge_maps(from, counts));
+    let merged = merge_maps(from, counts);
+    println!("{:?}", merged);
+    let (above, below) = partition_word_counts(merged, 6);
+    println!("{:?} {:?}", above, below);
 }
