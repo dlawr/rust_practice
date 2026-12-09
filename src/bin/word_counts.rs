@@ -143,6 +143,14 @@ fn remove_words(words: Vec<String>, counts: &mut HashMap<String, usize>) {
     }
 }
 
+fn move_word(from: &mut HashMap<String, usize>, to: &mut HashMap<String, usize>, word: String) {
+    if let Some((key, count)) = from.remove_entry(&word) {
+        to.entry(key)
+            .and_modify(|sum| *sum += count)
+            .or_insert(count);
+    }
+}
+
 fn main() {
     let mut words = vec![
         String::from("apple"),
@@ -195,5 +203,12 @@ fn main() {
         String::from("banana"),
     ]);
     remove_words(to_remove, &mut counts);
+    println!("{:?}", counts);
+    let mut from = HashMap::from([
+        (String::from("apple"), 5usize),
+        (String::from("banana"), 3usize),
+        (String::from("orange"), 1usize),
+    ]);
+    move_word(&mut from, &mut counts, String::from("apple"));
     println!("{:?}", counts);
 }
