@@ -151,6 +151,23 @@ fn move_word(from: &mut HashMap<String, usize>, to: &mut HashMap<String, usize>,
     }
 }
 
+fn merge_maps(
+    first: HashMap<String, usize>,
+    second: HashMap<String, usize>,
+) -> HashMap<String, usize> {
+    let mut combined = HashMap::new();
+    for (k1, v1) in first.into_iter() {
+        combined.insert(k1, v1);
+    }
+    for (k2, v2) in second.into_iter() {
+        combined
+            .entry(k2)
+            .and_modify(|sum| *sum += v2)
+            .or_insert(v2);
+    }
+    combined
+}
+
 fn main() {
     let mut words = vec![
         String::from("apple"),
@@ -211,4 +228,5 @@ fn main() {
     ]);
     move_word(&mut from, &mut counts, String::from("apple"));
     println!("{:?}", counts);
+    println!("{:?}", merge_maps(from, counts));
 }
