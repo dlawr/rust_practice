@@ -126,9 +126,22 @@ fn unique_words(words: Vec<String>) -> Vec<String> {
     unique
 }
 
-fn merge_word_counts(words: Vec<String>, counts: &mut HashMap<String, usize>) {
+// fn merge_word_counts(words: Vec<String>, counts: &mut HashMap<String, usize>) {
+//     for word in words.into_iter() {
+//         counts.entry(word).and_modify(|sum| *sum += 1).or_insert(1);
+//     }
+// }
+
+fn merge_word_counts(
+    words: Vec<String>,
+    counts: &mut HashMap<String, usize>,
+    initial_count: usize,
+) {
     for word in words.into_iter() {
-        counts.entry(word).and_modify(|sum| *sum += 1).or_insert(1);
+        counts
+            .entry(word)
+            .and_modify(|sum| *sum += 1)
+            .or_insert_with(|| initial_count);
     }
 }
 
@@ -253,7 +266,7 @@ fn main() {
         String::from("apple"),
         String::from("banana"),
     ]);
-    merge_word_counts(to_add, &mut counts);
+    merge_word_counts(to_add, &mut counts, 3);
     println!("{:?}", counts);
     let to_remove = Vec::from([
         String::from("apple"),
