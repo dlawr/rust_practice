@@ -197,6 +197,20 @@ fn group_word_counts(counts: HashMap<String, usize>) -> HashMap<usize, Vec<Strin
     sizes
 }
 
+fn invert_words(counts: HashMap<String, usize>) -> HashMap<usize, String> {
+    let mut reversed: HashMap<usize, String> = HashMap::new();
+    for (k, v) in counts.into_iter() {
+        if let Some(word) = reversed.get_mut(&v) {
+            if *word > k {
+                *word = k;
+            }
+        } else {
+            reversed.insert(v, k);
+        }
+    }
+    reversed
+}
+
 fn main() {
     let mut words = vec![
         String::from("apple"),
@@ -262,5 +276,10 @@ fn main() {
     let (above, below) = partition_word_counts(merged, 6);
     println!("{:?} {:?}", above, below);
     let by_count = group_word_counts(merge_maps(above, below));
-    println!("{:?}", by_count);
+    let reversed = invert_words(HashMap::from([
+        (String::from("apple"), 5usize),
+        (String::from("banana"), 3usize),
+        (String::from("orange"), 1usize),
+    ]));
+    println!("{:?} {:?}", by_count, reversed);
 }
