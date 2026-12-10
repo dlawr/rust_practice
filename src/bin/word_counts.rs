@@ -184,6 +184,19 @@ fn partition_word_counts(
     (above, below)
 }
 
+fn group_word_counts(counts: HashMap<String, usize>) -> HashMap<usize, Vec<String>> {
+    let mut sizes: HashMap<usize, Vec<String>> = HashMap::new();
+    for (k, v) in counts {
+        // if let Some(list) = sizes.get_mut(&v) {
+        //     list.push(k);
+        // } else {
+        //     sizes.insert(v, vec![k]);
+        // }
+        sizes.entry(v).or_insert_with(Vec::new).push(k);
+    }
+    sizes
+}
+
 fn main() {
     let mut words = vec![
         String::from("apple"),
@@ -248,4 +261,6 @@ fn main() {
     println!("{:?}", merged);
     let (above, below) = partition_word_counts(merged, 6);
     println!("{:?} {:?}", above, below);
+    let by_count = group_word_counts(merge_maps(above, below));
+    println!("{:?}", by_count);
 }
