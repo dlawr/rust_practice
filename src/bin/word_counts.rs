@@ -224,6 +224,18 @@ fn invert_words(counts: HashMap<String, usize>) -> HashMap<usize, String> {
     reversed
 }
 
+fn insert_defaults(
+    words: Vec<String>,
+    mut defaults: HashMap<String, String>,
+    results: &mut HashMap<String, String>,
+) {
+    for word in words.into_iter() {
+        if let Some(default) = defaults.remove(&word) {
+            results.entry(word).or_insert(default);
+        }
+    }
+}
+
 fn main() {
     let mut words = vec![
         String::from("apple"),
@@ -295,4 +307,19 @@ fn main() {
         (String::from("orange"), 1usize),
     ]));
     println!("{:?} {:?}", by_count, reversed);
+    let defaults = HashMap::from([
+        (String::from("apple"), String::from("test1")),
+        (String::from("banana"), String::from("test2")),
+        (String::from("orange"), String::from("test3")),
+    ]);
+    let mut results = HashMap::new();
+    let default_words = Vec::from([
+        String::from("apple"),
+        String::from("orange"),
+        String::from("orange"),
+        String::from("apple"),
+        String::from("banana"),
+    ]);
+    insert_defaults(default_words, defaults, &mut results);
+    println!("{:?}", results);
 }
