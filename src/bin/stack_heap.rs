@@ -1,0 +1,21 @@
+fn assign_values(f: fn(String, i32, Vec<i32>)) {
+    let a = String::from("hello");
+    let b = 12;
+    let c = Vec::<i32>::new();
+
+    println!("{:p} {:p} {}", &a, a.as_ptr(), a);
+    println!("{:p} {}", &b, b);
+    println!("{:p} {:p} {:?}", &c, c.as_ptr(), c);
+
+    f(a, b, c);
+}
+
+fn take_values(a: String, b: i32, c: Vec<i32>) {
+    println!("{:p} {:p} {}", &a, a.as_ptr(), a);
+    println!("{:p} {}", &b, b);
+    println!("{:p} {:p} {:?}", &c, c.as_ptr(), c);
+}
+
+fn main() {
+    assign_values(take_values);
+}
