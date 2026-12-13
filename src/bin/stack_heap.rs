@@ -52,4 +52,26 @@ fn main() {
     values.reserve(10);
     println!("After reserve: {}", values.capacity());
     println!("Data address: {:p}", values.as_ptr());
+
+    println!("==========lesson break=========");
+
+    let mut values = vec![10, 20, 30, 40];
+    values.shrink_to_fit();
+    println!("Before: {:p}", values.as_ptr());
+    println!("Capacity: {}", values.capacity());
+    values.reserve(1000);
+    println!("After: {:p}", values.as_ptr());
+    println!("Capacity: {}", values.capacity());
+    values.shrink_to_fit();
+    println!("After: {:p}", values.as_ptr());
+    println!("Capacity: {}", values.capacity());
+    values.reserve(10000);
+    println!("After: {:p}", values.as_ptr());
+    println!("Capacity: {}", values.capacity());
+    values.shrink_to_fit();
+    println!("After: {:p}", values.as_ptr());
+    println!("Capacity: {}", values.capacity());
+    values.reserve(1000000);
+    println!("After: {:p}", values.as_ptr());
+    println!("Capacity: {}", values.capacity());
 }
