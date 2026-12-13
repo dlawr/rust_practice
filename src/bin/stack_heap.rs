@@ -8,6 +8,10 @@ fn assign_values(f: fn(String, i32, Vec<i32>)) {
     println!("{:p} {:p} {:?}", &c, c.as_ptr(), c);
 
     f(a, b, c);
+
+    // println!("{:p} {:p} {}", &a, a.as_ptr(), a);
+    println!("{:p} {}", &b, b);
+    // println!("{:p} {:p} {:?}", &c, c.as_ptr(), c);
 }
 
 fn take_values(a: String, b: i32, c: Vec<i32>) {
