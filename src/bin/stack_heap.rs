@@ -74,4 +74,15 @@ fn main() {
     values.reserve(1000000);
     println!("After: {:p}", values.as_ptr());
     println!("Capacity: {}", values.capacity());
+
+    //     println!("==========lesson break=========");
+    //
+    //     let mut values = vec![10, 20, 30, 40];
+    //     let ptr = values.as_ptr();
+    //     println!("Before: {}", unsafe { *ptr });
+    //     values.reserve(1000);
+    //     println!("After: {} {:p} {:p}", unsafe { *ptr }, ptr, values.as_ptr());
+    //     values.reserve(100000);
+    //     println!("After: {} {:p} {:p}", unsafe { *ptr }, ptr, values.as_ptr());
+    //     println!("{}", unsafe { *values.as_ptr() })
 }
