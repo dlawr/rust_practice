@@ -25,10 +25,31 @@ fn main() {
 
     let a = String::from("hello");
     let b = a.clone();
-
     println!("a: {:p}", a.as_ptr());
     println!("b: {:p}", b.as_ptr());
-
     println!("a capacity: {}", a.capacity());
     println!("b capacity: {}", b.capacity());
+
+    println!("==========lesson break=========");
+
+    let mut values = Vec::new();
+    println!("Initial capacity: {}", values.capacity());
+    println!("Data address: {:p}", values.as_ptr());
+    values.push(10);
+    println!("After 1: {}", values.capacity());
+    println!("Data address: {:p}", values.as_ptr());
+    values.push(20);
+    println!("After 2: {}", values.capacity());
+    println!("Data address: {:p}", values.as_ptr());
+    values.push(30);
+    println!("After 3: {}", values.capacity());
+    println!("Data address: {:p}", values.as_ptr());
+    for _i in 1..5 {
+        values.push(10);
+        println!("After another: {}", values.capacity());
+        println!("Data address: {:p}", values.as_ptr());
+    }
+    values.reserve(10);
+    println!("After reserve: {}", values.capacity());
+    println!("Data address: {:p}", values.as_ptr());
 }
