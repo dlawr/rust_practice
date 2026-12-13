@@ -85,4 +85,13 @@ fn main() {
     //     values.reserve(100000);
     //     println!("After: {} {:p} {:p}", unsafe { *ptr }, ptr, values.as_ptr());
     //     println!("{}", unsafe { *values.as_ptr() })
+
+    println!("==========lesson break=========");
+
+    let x = 10;
+    let reference = &x;
+    let pointer = &x as *const i32;
+    println!("Reference: {:p}", reference);
+    println!("Pointer: {:p}", pointer);
+    println!("Pointer value: {}", unsafe { *pointer });
 }
