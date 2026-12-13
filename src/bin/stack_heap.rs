@@ -22,4 +22,13 @@ fn take_values(a: String, b: i32, c: Vec<i32>) {
 
 fn main() {
     assign_values(take_values);
+
+    let a = String::from("hello");
+    let b = a.clone();
+
+    println!("a: {:p}", a.as_ptr());
+    println!("b: {:p}", b.as_ptr());
+
+    println!("a capacity: {}", a.capacity());
+    println!("b capacity: {}", b.capacity());
 }
