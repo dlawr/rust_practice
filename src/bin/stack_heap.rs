@@ -94,4 +94,13 @@ fn main() {
     println!("Reference: {:p}", reference);
     println!("Pointer: {:p}", pointer);
     println!("Pointer value: {}", unsafe { *pointer });
+
+    let mut x = 10;
+    let ptr1: *mut i32 = &mut x;
+    let ptr2: *mut i32 = ptr1;
+    unsafe {
+        *ptr1 = 20;
+        *ptr2 = 30;
+    }
+    println!("{}", x);
 }
