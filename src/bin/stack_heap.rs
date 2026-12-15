@@ -103,4 +103,15 @@ fn main() {
         *ptr2 = 30;
     }
     println!("{}", x);
+
+    println!("==========lesson break=========");
+
+    let ptr: *const i32;
+    {
+        let x = 42;
+        ptr = &x as *const i32;
+    }
+    unsafe {
+        println!("{}", *ptr);
+    }
 }
