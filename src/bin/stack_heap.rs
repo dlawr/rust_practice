@@ -114,4 +114,13 @@ fn main() {
     unsafe {
         println!("{}", *ptr);
     }
+
+    let mut x: i32 = 10;
+    let y: *mut i32 = &mut x;
+    let z = y;
+    unsafe {
+        *z = 25;
+        *y = 50;
+    }
+    println!("{}", x);
 }
