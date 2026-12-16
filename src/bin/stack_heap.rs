@@ -123,4 +123,16 @@ fn main() {
         *y = 50;
     }
     println!("{}", x);
+
+    let mut x = 10;
+    let x_ptr = get_pointer(&mut x);
+    unsafe {
+        *x_ptr = 99;
+    }
+    println!("{}", x);
+}
+
+fn get_pointer(x: &mut i32) -> *mut i32 {
+    let ptr: *mut i32 = x;
+    ptr
 }
