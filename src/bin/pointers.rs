@@ -5,6 +5,18 @@ fn main() {
     let second: *mut i32 = nums.as_mut_ptr();
     mutate_second_element(second);
     println!("{} {:?}", nums[1], nums);
+
+    let mut nums = vec![10, 20, 30];
+    nums.shrink_to_fit();
+    let original_ptr = nums.as_mut_ptr();
+    let original_capacity = nums.capacity();
+    while nums.capacity() == original_capacity {
+        nums.push(40);
+    }
+    println!("Original capacity: {}", original_capacity);
+    println!("New capacity:      {}", nums.capacity());
+    println!("Original pointer:  {:p}", original_ptr);
+    println!("Current pointer:   {:p}", nums.as_ptr());
 }
 
 fn mutate_second_element(ptr: *mut i32) {
