@@ -1,3 +1,33 @@
+use std::mem::{align_of, size_of};
+
+struct Measurements {
+    a: u8,
+    b: u64,
+    c: u8,
+    d: u32,
+}
+
+impl Measurements {
+    fn new() -> Self {
+        Self {
+            a: 0,
+            b: 0,
+            c: 0,
+            d: 0,
+        }
+    }
+}
+
+fn mutate_second_element(ptr: *mut i32) {
+    unsafe {
+        *ptr.add(1) = 99;
+    }
+}
+
+fn second_element(ptr: *const i32) -> i32 {
+    unsafe { *ptr.add(1) }
+}
+
 fn main() {
     let mut nums = Vec::from([10, 20, 30]);
     let first: *const i32 = nums.as_ptr();
@@ -17,14 +47,12 @@ fn main() {
     println!("New capacity:      {}", nums.capacity());
     println!("Original pointer:  {:p}", original_ptr);
     println!("Current pointer:   {:p}", nums.as_ptr());
-}
 
-fn mutate_second_element(ptr: *mut i32) {
-    unsafe {
-        *ptr.add(1) = 99;
-    }
-}
-
-fn second_element(ptr: *const i32) -> i32 {
-    unsafe { *ptr.add(1) }
+    let measurement = Measurements::new();
+    println!("{}", measurement.a);
+    println!(
+        "{} {}",
+        size_of::<Measurements>(),
+        align_of::<Measurements>()
+    );
 }
