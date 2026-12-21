@@ -15,6 +15,14 @@ struct MeasurementsC {
     d: u32,
 }
 
+#[repr(C)]
+struct OptomizedMeasurementsC {
+    a: u64,
+    b: u32,
+    c: u8,
+    d: u8,
+}
+
 impl Measurements {
     fn new() -> Self {
         Self {
@@ -59,10 +67,12 @@ fn main() {
     let measurement = Measurements::new();
     println!("{}", measurement.a);
     println!(
-        "{} {} {} {}",
+        "{} {} {} {} {} {}",
         size_of::<Measurements>(),
         align_of::<Measurements>(),
         size_of::<MeasurementsC>(),
-        align_of::<MeasurementsC>()
+        align_of::<MeasurementsC>(),
+        size_of::<OptomizedMeasurementsC>(),
+        align_of::<OptomizedMeasurementsC>()
     );
 }
