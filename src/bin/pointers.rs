@@ -34,6 +34,17 @@ impl Measurements {
     }
 }
 
+impl MeasurementsC {
+    fn new() -> Self {
+        Self {
+            a: 0,
+            b: 0,
+            c: 0,
+            d: 0,
+        }
+    }
+}
+
 fn mutate_second_element(ptr: *mut i32) {
     unsafe {
         *ptr.add(1) = 99;
@@ -74,5 +85,15 @@ fn main() {
         align_of::<MeasurementsC>(),
         size_of::<OptomizedMeasurementsC>(),
         align_of::<OptomizedMeasurementsC>()
+    );
+
+    let measurement_c = MeasurementsC::new();
+    println!(
+        "{:p} {:p} {:p} {:p} {:p}",
+        &measurement_c.a, &measurement_c.b, &measurement_c.c, &measurement_c.d, &measurement_c
+    );
+    println!(
+        "{} {} {} {} ",
+        measurement_c.a, measurement_c.b, measurement_c.c, measurement_c.d
     );
 }
