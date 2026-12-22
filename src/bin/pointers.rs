@@ -17,10 +17,10 @@ struct MeasurementsC {
 
 #[repr(C)]
 struct OptomizedMeasurementsC {
-    a: u64,
-    b: u32,
+    b: u64,
+    d: u32,
+    a: u8,
     c: u8,
-    d: u8,
 }
 
 impl Measurements {
@@ -35,6 +35,17 @@ impl Measurements {
 }
 
 impl MeasurementsC {
+    fn new() -> Self {
+        Self {
+            a: 0,
+            b: 0,
+            c: 0,
+            d: 0,
+        }
+    }
+}
+
+impl OptomizedMeasurementsC {
     fn new() -> Self {
         Self {
             a: 0,
@@ -95,5 +106,15 @@ fn main() {
     println!(
         "{} {} {} {} ",
         measurement_c.a, measurement_c.b, measurement_c.c, measurement_c.d
+    );
+
+    let optomized_measurement_c = OptomizedMeasurementsC::new();
+    println!(
+        "{:p} {:p} {:p} {:p} {:p}",
+        &optomized_measurement_c.b,
+        &optomized_measurement_c.d,
+        &optomized_measurement_c.a,
+        &optomized_measurement_c.c,
+        &optomized_measurement_c
     );
 }
