@@ -56,6 +56,19 @@ impl OptomizedMeasurementsC {
     }
 }
 
+#[repr(C)]
+struct Inner {
+    a: u8,
+    b: u32,
+}
+
+#[repr(C)]
+struct Outer {
+    x: u8,
+    inner: Inner,
+    y: u8,
+}
+
 fn mutate_second_element(ptr: *mut i32) {
     unsafe {
         *ptr.add(1) = 99;
@@ -117,4 +130,11 @@ fn main() {
         &optomized_measurement_c.c,
         &optomized_measurement_c
     );
+
+    let outer = Outer {
+        x: 1,
+        inner: Inner { a: 2, b: 3 },
+        y: 4,
+    };
+    println! {"{} {} {} {} \n {:p} {:p} {:p} {:p}", size_of::<Inner>(), align_of::<Inner>(), size_of::<Outer>(), align_of::<Outer>(), &outer.x, &outer.inner.b, &outer.inner.a, &outer.y}
 }
