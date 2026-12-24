@@ -69,6 +69,12 @@ struct Outer {
     y: u8,
 }
 
+#[repr(C)]
+struct Record {
+    id: u8,
+    value: u64,
+}
+
 fn mutate_second_element(ptr: *mut i32) {
     unsafe {
         *ptr.add(1) = 99;
@@ -136,5 +142,31 @@ fn main() {
         inner: Inner { a: 2, b: 3 },
         y: 4,
     };
-    println! {"{} {} {} {} \n {:p} {:p} {:p} {:p}", size_of::<Inner>(), align_of::<Inner>(), size_of::<Outer>(), align_of::<Outer>(), &outer.x, &outer.inner.b, &outer.inner.a, &outer.y}
+    println!(
+        "{} {} {} {} \n {:p} {:p} {:p} {:p}",
+        size_of::<Inner>(),
+        align_of::<Inner>(),
+        size_of::<Outer>(),
+        align_of::<Outer>(),
+        &outer.x,
+        &outer.inner.b,
+        &outer.inner.a,
+        &outer.y
+    );
+
+    let records = vec![
+        Record { id: 1, value: 1 },
+        Record { id: 1, value: 1 },
+        Record { id: 1, value: 1 },
+    ];
+    println!(
+        "{} \n {:p} {:p} {:p} {:p} {:p} {:p}",
+        size_of::<Record>(),
+        &records[0],
+        &records[1],
+        &records[2],
+        &records[0].value,
+        &records[1].value,
+        &records[2].value
+    );
 }
