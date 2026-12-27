@@ -20,5 +20,13 @@ fn main() {
         age: 30,
     };
     let b = a.clone();
-    println!("{} {}", a.name, b.name);
+    println!(
+        "{} {} {:p} {:p} {:p} {:p}",
+        a.name,
+        b.name,
+        a.name.as_ptr(),
+        b.name.as_ptr(),
+        &a.name,
+        &b.name
+    );
 }
