@@ -10,6 +10,19 @@ struct User {
     age: u32,
 }
 
+struct Example {
+    a: i32,
+    b: String,
+    c: i32,
+}
+
+#[repr(C)]
+struct CExample {
+    a: i32,
+    b: String,
+    c: i32,
+}
+
 fn main() {
     let a = Point { x: 1, y: 2 };
     let b = a;
@@ -28,5 +41,27 @@ fn main() {
         b.name.as_ptr(),
         &a.name,
         &b.name
+    );
+
+    let example = Example {
+        a: 1,
+        b: String::from("a"),
+        c: 2,
+    };
+    let c_example = CExample {
+        a: 1,
+        b: String::from("a"),
+        c: 2,
+    };
+    println!(
+        "{:p} {:p} {:p} {:p} {:p} {:p} {:p} {:p}",
+        &example,
+        &example.a,
+        &example.b,
+        &example.b.as_ptr(),
+        &c_example,
+        &c_example.a,
+        &c_example.b,
+        &c_example.b.as_ptr()
     );
 }
