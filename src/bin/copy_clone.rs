@@ -4,6 +4,20 @@ struct Point {
     y: i32,
 }
 
+struct ClonePoint {
+    x: i32,
+    y: i32,
+}
+
+impl Clone for ClonePoint {
+    fn clone(&self) -> Self {
+        ClonePoint {
+            x: self.x,
+            y: self.y,
+        }
+    }
+}
+
 #[derive(Clone)]
 struct User {
     name: String,
@@ -64,4 +78,8 @@ fn main() {
         &c_example.b,
         &c_example.b.as_ptr()
     );
+
+    let c = ClonePoint { x: 1, y: 2 };
+    let d = c.clone();
+    println!("{:p} {:p}", &c, &d);
 }
