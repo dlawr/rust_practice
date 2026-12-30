@@ -4,6 +4,12 @@ struct Point {
     y: i32,
 }
 
+impl PartialEq for Point {
+    fn eq(&self, other: &Self) -> bool {
+        self.x == other.x && self.y == other.y
+    }
+}
+
 #[derive(Debug)]
 struct ClonePoint {
     x: i32,
@@ -89,4 +95,9 @@ fn main() {
     };
     let d = c.clone();
     println!("{:p} {:p} {:?} {:?}", &c, &d, c, d);
+
+    let e = Point { x: 4, y: 5 };
+    let f = Point { x: 4, y: 5 };
+    let g = Point { x: 1, y: 2 };
+    println!("{} {}", e == f, g == e);
 }
