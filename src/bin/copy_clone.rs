@@ -1,3 +1,5 @@
+use std::cmp::Ordering;
+
 #[derive(Clone, Copy)]
 struct Point {
     x: i32,
@@ -7,6 +9,16 @@ struct Point {
 impl PartialEq for Point {
     fn eq(&self, other: &Self) -> bool {
         self.x == other.x && self.y == other.y
+    }
+}
+
+impl PartialOrd for Point {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        if self.x != other.x {
+            Some(self.x.cmp(&other.x))
+        } else {
+            Some(self.y.cmp(&other.y))
+        }
     }
 }
 
@@ -100,4 +112,10 @@ fn main() {
     let f = Point { x: 4, y: 5 };
     let g = Point { x: 1, y: 2 };
     println!("{} {}", e == f, g == e);
+
+    println!(
+        "{} {}",
+        Point { x: 1, y: 5 } < Point { x: 2, y: 0 },
+        Point { x: 2, y: 3 } < Point { x: 2, y: 4 }
+    );
 }
