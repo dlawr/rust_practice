@@ -1,6 +1,7 @@
 use std::cmp::Ordering;
+use std::ops::Add;
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 struct Point {
     x: i32,
     y: i32,
@@ -18,6 +19,16 @@ impl PartialOrd for Point {
             Some(self.x.cmp(&other.x))
         } else {
             Some(self.y.cmp(&other.y))
+        }
+    }
+}
+
+impl Add for Point {
+    type Output = Self;
+    fn add(self, rhs: Self) -> Self {
+        Point {
+            x: self.x + rhs.x,
+            y: self.y + rhs.y,
         }
     }
 }
@@ -118,4 +129,11 @@ fn main() {
         Point { x: 1, y: 5 } < Point { x: 2, y: 0 },
         Point { x: 2, y: 3 } < Point { x: 2, y: 4 }
     );
+
+    let a = Point { x: 2, y: 3 };
+    let b = Point { x: 4, y: 5 };
+
+    let c = a + b;
+
+    println!("{} {:?}", c == Point { x: 6, y: 8 }, c);
 }
